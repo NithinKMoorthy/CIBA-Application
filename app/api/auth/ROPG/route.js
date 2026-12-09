@@ -32,7 +32,7 @@ export async function POST(req) {
     return NextResponse.json(response.data);
   } catch (error) {
     console.log("IN ERROR");
-    console.log("Error: ", error.response.data);
+    console.log("Error: ", error.response?.data);
     const errorMessage = error.response?.data?.error_description || 'Login failed';
     // let errMessage = error.response.data;
     console.error('Error fetching token:', errorMessage);
