@@ -29,8 +29,8 @@ export default function Login() {
         setError(data.error || 'Login failed');
       }
     } catch (err) {
-      let error = err.response.data;
-      if (error.error === 'mfa_required') {
+      let error = err.response?.data;
+      if (error?.error === 'mfa_required') {
         setMfaToken(error.mfa_token);
         promptMFA(error.mfa_token);
       } else {
